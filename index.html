@@ -4,268 +4,314 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Japanese language institute. Learn Japanese, and build your global future.">
-    <title>Japanese Language Institute</title>
+    <title>INARI Institute of Japanese Language | Learn Japanese, JLPT N5–N1</title>
+    <meta name="description" content="INARI Institute of Japanese Language — structured Japanese courses from beginner to advanced, with JLPT N5–N1 preparation and expert trainers.">
+    <meta name="theme-color" content="#a3141c">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="INARI Institute of Japanese Language">
+    <meta property="og:title" content="INARI Institute of Japanese Language">
+    <meta property="og:description" content="Learn Japanese with structured courses and JLPT N5–N1 preparation.">
+
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <script>document.documentElement.classList.add("js");</script>
     <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
 </head>
+
+<!--
+    CONTENT TO UPDATE BEFORE LAUNCH (same placeholders on every page):
+    - Phone:   +91 XXXXX XXXXX  /  tel:+910000000000
+    - Email:   info@example.com
+    - Address: [Institute Address]
+    - Stats in the "Quick stats" band (only keep numbers you can back up)
+    - Testimonials (replace with real student quotes, with their permission)
+    - Social media links in the footer (currently commented out)
+-->
 
 <body>
 
-    <!-- ==================== HEADER ==================== -->
-    <header>
+    <a href="#main" class="skip-link">Skip to content</a>
 
-        <!-- Top Information Bar -->
-        <div class="top-bar">
-            <div class="container">
-                <div class="top-bar-left">
-                    <span>Welcome to INARI Institute of Japanese Language</span>
-                </div>
+    <!-- ==================== TOP BAR ==================== -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span class="jp" lang="ja">ようこそ</span>
+                <span>Welcome to INARI Institute of Japanese Language</span>
+            </div>
 
-                <div class="top-bar-right">
-                    <a href="tel:+910000000000">Call Us</a>
-                    <a href="mailto:info@example.com">Email Us</a>
-                    <a href="#">Student Login</a>
-                </div>
+            <div class="top-bar-right">
+                <a href="tel:+910000000000">Call +91 XXXXX XXXXX</a>
+                <a href="mailto:info@example.com">info@example.com</a>
             </div>
         </div>
+    </div>
 
-        <!-- Main Navigation -->
-        <nav class="navbar">
-            <div class="container">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+        <div class="container">
 
-                <a href="index.html" class="logo">
-                    <img src="inari_logo.jpeg" alt="[Institute Name] Logo">
-                    <span>INARI Institute of Japanese Language</span>
-                </a>
+            <a href="index.html" class="logo" aria-label="INARI Institute of Japanese Language — Home">
+                <img src="images/inari-logo-200.jpg" alt="" width="52" height="52">
+                <span class="logo-text">
+                    <span class="logo-name">INARI</span>
+                    <span class="logo-sub">Institute of Japanese Language</span>
+                </span>
+            </a>
 
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About Us</a></li>
-
-
-                    <li><a href="#courses">Courses</a></li>
-                    <li><a href="#why-us">Why Us</a></li>
-                    <li><a href="#testimonials">Testimonials</a></li>
-                    <li><a href="#contact">Contact</a></li>
+            <nav class="main-nav" aria-label="Main">
+                <ul id="nav-links" class="nav-links">
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="japanese.html">Courses</a></li>
+                    <li><a href="#why-us">Why INARI</a></li>
+                    <li><a href="#testimonials">Student Voices</a></li>
+                    <li><a href="enroll.html">Contact</a></li>
                 </ul>
+            </nav>
 
-                <div class="nav-actions">
-                    <a href="enroll.html" class="btn">Enroll Now</a>
-                </div>
-
+            <div class="nav-actions">
+                <a href="enroll.html" class="btn btn-sm nav-cta">Enroll Now</a>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
             </div>
-        </nav>
 
+        </div>
     </header>
 
 
-    <main>
+    <main id="main">
 
-        <!-- ==================== HERO SECTION ==================== -->
+        <!-- ==================== HERO ==================== -->
         <section id="home" class="hero">
+            <div class="petals" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
 
             <div class="container">
 
                 <div class="hero-content">
-
-                    <span class="hero-tagline">
-                        Learn. Communicate. Go Global.
+                    <span class="section-label">
+                        <span class="jp" lang="ja">日本語</span> Japanese Language Institute
                     </span>
 
-                    <h1>
-                        Learn Japanese.
-                        <br>
-                        Build Your Global Future.
-                    </h1>
+                    <h1>Learn <em>Japanese.</em><br>Build Your Global Future.</h1>
 
                     <p>
-                        Master the Japanese language with
-                        expert trainers, structured courses, and practical
-                        learning designed for your goals.
+                        Master the Japanese language with expert trainers,
+                        structured courses and practical learning — from your
+                        first hiragana to JLPT N1.
                     </p>
 
                     <div class="hero-actions">
-                        <a href="#courses" class="btn">Explore Courses</a>
+                        <a href="japanese.html" class="btn">Explore Courses</a>
                         <a href="enroll.html" class="btn btn-secondary">Talk to Us</a>
                     </div>
 
+                    <ul class="hero-note">
+                        <li>JLPT N5 – N1 preparation</li>
+                        <li>Beginners welcome</li>
+                        <li>Level assessment before you start</li>
+                    </ul>
                 </div>
 
-                <div class="hero-image">
-                    <img src="assets/images/hero-image.jpg" alt="Students learning foreign languages">
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-sun"></div>
+                    <div class="hero-emblem">
+                        <img src="images/inari-logo-720.jpg" alt="" width="360" height="360">
+                    </div>
+                    <span class="hero-vertical" lang="ja">日本語で、世界へ</span>
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- ==================== QUICK STATS ==================== -->
-        <section id="stats" class="stats">
-
+        <!-- Update these figures so they reflect the institute's real numbers -->
+        <section id="stats" class="stats" aria-label="INARI at a glance">
             <div class="container">
 
-                <div class="stat-item">
-                    <span class="stat-number">5000+</span>
+                <div class="stat-item" data-reveal>
+                    <span class="stat-number" data-count="5000" data-suffix="+">5000+</span>
                     <span class="stat-label">Students Trained</span>
                 </div>
 
-                <div class="stat-item">
-                    <span class="stat-number">JLPT</span>
-                    <span class="stat-label">Levels N5-N1</span>
+                <div class="stat-item" data-reveal>
+                    <span class="stat-number">N5–N1</span>
+                    <span class="stat-label">All JLPT Levels</span>
                 </div>
 
-                <div class="stat-item">
-                    <span class="stat-number">95%</span>
+                <div class="stat-item" data-reveal>
+                    <span class="stat-number" data-count="95" data-suffix="%">95%</span>
                     <span class="stat-label">Student Satisfaction</span>
                 </div>
 
-                <div class="stat-item">
-                    <span class="stat-number">10+</span>
+                <div class="stat-item" data-reveal>
+                    <span class="stat-number" data-count="10" data-suffix="+">10+</span>
                     <span class="stat-label">Years of Experience</span>
                 </div>
 
             </div>
-
         </section>
 
 
-        <!-- ==================== ABOUT SECTION ==================== -->
+        <!-- ==================== ABOUT ==================== -->
         <section id="about" class="about">
-
             <div class="container">
 
-                <div class="section-image">
-                    <img src="assets/images/about-image.jpg" alt="Students attending a language class">
+                <div class="framed-image" data-reveal="left">
+                    <img src="images/tokyo-night.jpg" alt="The Japanese flag over the Tokyo skyline at night, with cherry blossoms in the foreground" width="1200" height="675" loading="lazy">
                 </div>
 
-                <div class="section-content">
-
-                    <span class="section-label">About Us</span>
+                <div class="section-content" data-reveal="right">
+                    <span class="section-label">
+                        <span class="jp" lang="ja">私たちについて</span> About Us
+                    </span>
 
                     <h2>Your Journey to a Global Future Starts Here</h2>
 
                     <p>
-                        [Institute Name] is an educational institute focused on
-                        Japanese language education.
-                        Our goal is to help students develop communication
-                        skills and prepare for international education,
-                        employment, travel, and migration opportunities.
+                        INARI Institute of Japanese Language is dedicated
+                        entirely to Japanese language education. We help
+                        students build real communication skills and prepare
+                        for study, work, travel and life in Japan.
                     </p>
 
                     <p>
-                        We combine experienced trainers, structured learning,
-                        practice sessions, and student-focused guidance to
-                        create an effective learning environment.
+                        Experienced trainers, a clear JLPT-aligned curriculum,
+                        regular practice sessions and personal guidance come
+                        together to create a calm, focused place to learn.
                     </p>
 
-                    <a href="enroll.html" class="btn">Know More About Us</a>
-
+                    <a href="japanese.html" class="btn">View Our Courses</a>
                 </div>
 
             </div>
-
         </section>
 
 
-
-        <!-- ==================== COURSES SECTION ==================== -->
+        <!-- ==================== COURSES ==================== -->
         <section id="courses" class="courses">
-
             <div class="container">
 
-                <div class="section-heading">
-                    <span class="section-label">Our Courses</span>
+                <div class="section-heading" data-reveal>
+                    <span class="section-label">
+                        <span class="jp" lang="ja">コース</span> Our Courses
+                    </span>
                     <h2>Programs Designed Around Your Goals</h2>
                     <p>
-                        Choose a program based on your language level,
-                        examination, or international career goals.
+                        Choose a program based on your current level,
+                        the JLPT exam you are aiming for, or your career plans.
                     </p>
                 </div>
 
                 <div class="course-grid">
 
-                    <article class="course-card">
-                        <span class="course-category">Japanese Language</span>
-                        <h3>Beginner Language Program</h3>
+                    <article class="course-card" data-reveal>
+                        <span class="course-level">JLPT N5 – N4</span>
+                        <h3>Beginner Program</h3>
+                        <span class="course-jp" lang="ja">初級</span>
                         <p>
-                            Build vocabulary, grammar, pronunciation,
-                            and everyday communication skills.
+                            Hiragana, katakana, basic kanji, essential grammar
+                            and everyday conversation.
                         </p>
-                        <a href="#">Learn More</a>
+                        <a href="japanese.html#n5" class="text-link">Course details</a>
                     </article>
 
-                    <article class="course-card">
-                        <span class="course-category">Japanese Language</span>
-                        <h3>Intermediate Language Program</h3>
+                    <article class="course-card" data-reveal>
+                        <span class="course-level">JLPT N3</span>
+                        <h3>Intermediate Program</h3>
+                        <span class="course-jp" lang="ja">中級</span>
                         <p>
-                            Improve fluency, comprehension, writing,
-                            and practical communication.
+                            Build fluency, reading comprehension and the
+                            confidence to use Japanese in real situations.
                         </p>
-                        <a href="#">Learn More</a>
+                        <a href="japanese.html#n3" class="text-link">Course details</a>
                     </article>
 
-
-
-                    <article class="course-card">
-                        <span class="course-category">Exam Preparation</span>
-                        <h3>Certification Preparation</h3>
+                    <article class="course-card" data-reveal>
+                        <span class="course-level">JLPT N2 – N1</span>
+                        <h3>Advanced Program</h3>
+                        <span class="course-jp" lang="ja">上級</span>
                         <p>
-                            Prepare for relevant language proficiency
-                            examinations and certifications.
+                            Professional and academic Japanese for higher
+                            studies and careers in Japan.
                         </p>
-                        <a href="#">Learn More</a>
+                        <a href="japanese.html#n2" class="text-link">Course details</a>
+                    </article>
+
+                    <article class="course-card" data-reveal>
+                        <span class="course-level">All levels</span>
+                        <h3>JLPT Exam Preparation</h3>
+                        <span class="course-jp" lang="ja">試験対策</span>
+                        <p>
+                            Focused practice with past-paper style questions,
+                            mock tests and exam strategy.
+                        </p>
+                        <a href="japanese.html#jlpt" class="text-link">Course details</a>
                     </article>
 
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- ==================== WHY CHOOSE US ==================== -->
         <section id="why-us" class="why-us">
-
             <div class="container">
 
-                <div class="section-heading">
-                    <span class="section-label">Why Choose Us</span>
+                <div class="section-heading" data-reveal>
+                    <span class="section-label">
+                        <span class="jp" lang="ja">選ばれる理由</span> Why INARI
+                    </span>
                     <h2>Learning That Goes Beyond the Classroom</h2>
                 </div>
 
                 <div class="benefits-grid">
 
-                    <article class="benefit-card">
-                        <div class="benefit-icon"></div>
+                    <article class="benefit-card" data-reveal>
+                        <div class="benefit-icon" lang="ja" aria-hidden="true">師</div>
                         <h3>Experienced Trainers</h3>
                         <p>
-                            Learn from instructors with relevant teaching
-                            and language expertise.
+                            Learn from instructors with strong teaching
+                            and Japanese language expertise.
                         </p>
                     </article>
 
-                    <article class="benefit-card">
-                        <div class="benefit-icon"></div>
+                    <article class="benefit-card" data-reveal>
+                        <div class="benefit-icon" lang="ja" aria-hidden="true">道</div>
                         <h3>Structured Curriculum</h3>
                         <p>
-                            Follow a clear learning path from fundamentals
-                            to advanced concepts.
+                            Follow a clear path from the fundamentals
+                            to advanced Japanese, level by level.
                         </p>
                     </article>
 
-                    <article class="benefit-card">
-                        <div class="benefit-icon"></div>
+                    <article class="benefit-card" data-reveal>
+                        <div class="benefit-icon" lang="ja" aria-hidden="true">話</div>
                         <h3>Practical Learning</h3>
                         <p>
                             Develop real-world communication through
-                            activities, practice, and interaction.
+                            activities, practice and interaction.
                         </p>
                     </article>
 
-                    <article class="benefit-card">
-                        <div class="benefit-icon"></div>
-                        <h3>Personalized Guidance</h3>
+                    <article class="benefit-card" data-reveal>
+                        <div class="benefit-icon" lang="ja" aria-hidden="true">心</div>
+                        <h3>Personal Guidance</h3>
                         <p>
                             Get feedback and support based on your
                             individual learning goals.
@@ -275,126 +321,134 @@
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- ==================== LEARNING PROCESS ==================== -->
         <section id="process" class="process">
-
             <div class="container">
 
-                <div class="section-heading">
-                    <span class="section-label">How It Works</span>
-                    <h2>Start Your Learning Journey in Simple Steps</h2>
+                <div class="section-heading" data-reveal>
+                    <span class="section-label">
+                        <span class="jp" lang="ja">学習の流れ</span> How It Works
+                    </span>
+                    <h2>Start Your Learning Journey in Four Steps</h2>
                 </div>
 
-                <div class="process-steps">
+                <ol class="process-steps" data-reveal="track">
 
-                    <div class="process-step">
-                        <span class="step-number">01</span>
+                    <li class="process-step" data-reveal>
+                        <span class="hanko" lang="ja" aria-hidden="true">一</span>
                         <h3>Choose Your Course</h3>
                         <p>Select a Japanese program based on your goal.</p>
-                    </div>
+                    </li>
 
-                    <div class="process-step">
-                        <span class="step-number">02</span>
+                    <li class="process-step" data-reveal>
+                        <span class="hanko" lang="ja" aria-hidden="true">二</span>
                         <h3>Assess Your Level</h3>
-                        <p>Understand your current level and learning requirements.</p>
-                    </div>
+                        <p>We understand your current level and learning needs.</p>
+                    </li>
 
-                    <div class="process-step">
-                        <span class="step-number">03</span>
+                    <li class="process-step" data-reveal>
+                        <span class="hanko" lang="ja" aria-hidden="true">三</span>
                         <h3>Start Learning</h3>
-                        <p>Attend classes, practice regularly, and receive guidance.</p>
-                    </div>
+                        <p>Attend classes, practise regularly and receive guidance.</p>
+                    </li>
 
-                    <div class="process-step">
-                        <span class="step-number">04</span>
+                    <li class="process-step" data-reveal>
+                        <span class="hanko" lang="ja" aria-hidden="true">四</span>
                         <h3>Achieve Your Goal</h3>
-                        <p>Prepare for your examination, certification, or next step.</p>
-                    </div>
+                        <p>Pass your JLPT exam and take your next step.</p>
+                    </li>
 
-                </div>
+                </ol>
 
             </div>
-
         </section>
 
 
         <!-- ==================== TESTIMONIALS ==================== -->
+        <!-- Placeholder content: replace with genuine student quotes -->
         <section id="testimonials" class="testimonials">
-
             <div class="container">
 
-                <div class="section-heading">
-                    <span class="section-label">Student Stories</span>
+                <div class="section-heading" data-reveal>
+                    <span class="section-label">
+                        <span class="jp" lang="ja">生徒の声</span> Student Voices
+                    </span>
                     <h2>What Our Students Say</h2>
                 </div>
 
                 <div class="testimonial-grid">
 
-                    <article class="testimonial-card">
-                        <div class="student-info">
-                            <img src="assets/images/students/student-1.jpg" alt="Student">
+                    <figure class="testimonial-card" data-reveal>
+                        <blockquote>
+                            <p>
+                                Add a genuine student testimonial here about
+                                their learning experience.
+                            </p>
+                        </blockquote>
+                        <figcaption class="student-info">
+                            <span class="student-avatar" aria-hidden="true">S</span>
                             <div>
                                 <h3>Student Name</h3>
-                                <span>Japanese Student</span>
+                                <span>Beginner Program</span>
                             </div>
-                        </div>
+                        </figcaption>
+                    </figure>
 
-                        <p>
-                            "Add a genuine student testimonial here about
-                            their learning experience."
-                        </p>
-                    </article>
-
-                    <article class="testimonial-card">
-                        <div class="student-info">
-                            <img src="assets/images/students/student-2.jpg" alt="Student">
+                    <figure class="testimonial-card" data-reveal>
+                        <blockquote>
+                            <p>
+                                Add a genuine student testimonial here about
+                                their JLPT preparation experience.
+                            </p>
+                        </blockquote>
+                        <figcaption class="student-info">
+                            <span class="student-avatar" aria-hidden="true">S</span>
                             <div>
                                 <h3>Student Name</h3>
                                 <span>JLPT N4 Student</span>
                             </div>
-                        </div>
+                        </figcaption>
+                    </figure>
 
-                        <p>
-                            "Add a genuine student testimonial here about
-                            their JLPT preparation experience."
-                        </p>
-                    </article>
-
-                    <article class="testimonial-card">
-                        <div class="student-info">
-                            <img src="assets/images/students/student-3.jpg" alt="Student">
+                    <figure class="testimonial-card" data-reveal>
+                        <blockquote>
+                            <p>
+                                Add a genuine student testimonial here about
+                                their language learning journey.
+                            </p>
+                        </blockquote>
+                        <figcaption class="student-info">
+                            <span class="student-avatar" aria-hidden="true">S</span>
                             <div>
                                 <h3>Student Name</h3>
                                 <span>JLPT N3 Student</span>
                             </div>
-                        </div>
-
-                        <p>
-                            "Add a genuine student testimonial here about
-                            their language learning journey."
-                        </p>
-                    </article>
+                        </figcaption>
+                    </figure>
 
                 </div>
 
             </div>
-
         </section>
 
 
         <!-- ==================== CALL TO ACTION ==================== -->
         <section id="cta" class="cta">
-
             <div class="container">
 
-                <div class="cta-content">
-                    <span class="section-label">Start Today</span>
+                <div class="cta-content" data-reveal>
+                    <svg class="enso" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+                        <path d="M112 22 A80 80 0 1 1 78 25" fill="none" stroke="currentColor"
+                            stroke-width="6" stroke-linecap="round" pathLength="1" />
+                    </svg>
+                    <span class="section-label">
+                        <span class="jp" lang="ja">はじめよう</span> Start Today
+                    </span>
 
-                    <h2>Ready to Begin Your Global Journey?</h2>
+                    <h2>Ready to Begin Your Japanese Journey?</h2>
 
                     <p>
                         Talk to our team and find the right Japanese
@@ -403,18 +457,12 @@
 
                     <div class="cta-actions">
                         <a href="enroll.html" class="btn">Enquire Now</a>
-                        <a href="tel:+910000000000" class="btn btn-secondary">
-                            Call Us
-                        </a>
+                        <a href="tel:+910000000000" class="btn btn-secondary">Call Us</a>
                     </div>
                 </div>
 
             </div>
-
         </section>
-
-
-        <!-- Contact Section Moved to enroll.html -->
 
     </main>
 
@@ -423,27 +471,28 @@
     <footer>
 
         <div class="footer-main">
-
             <div class="container">
 
                 <div class="footer-about">
-                    <a href="index.html" class="footer-logo">
-                        <img src="img_6079.png" alt="[Institute Name] Logo">
-                        <span>INARI Institute of Japanese Language</span>
+                    <a href="index.html" class="footer-logo" aria-label="INARI Institute of Japanese Language — Home">
+                        <img src="images/inari-logo-200.jpg" alt="" width="52" height="52" loading="lazy">
+                        <span class="logo-text">
+                            <span class="logo-name">INARI</span>
+                            <span class="logo-sub">Institute of Japanese Language</span>
+                        </span>
                     </a>
-
                     <p>
-                        Japanese language education
-                        for students preparing for a global future.
+                        Japanese language education for students
+                        preparing for a global future.
                     </p>
                 </div>
 
                 <div class="footer-links">
                     <h3>Quick Links</h3>
                     <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#courses">Courses</a></li>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#why-us">Why INARI</a></li>
                         <li><a href="enroll.html">Contact</a></li>
                     </ul>
                 </div>
@@ -451,38 +500,42 @@
                 <div class="footer-links">
                     <h3>Courses</h3>
                     <ul>
-                        <li><a href="#courses">All Courses</a></li>
+                        <li><a href="japanese.html#n5">Beginner (N5–N4)</a></li>
+                        <li><a href="japanese.html#n3">Intermediate (N3)</a></li>
+                        <li><a href="japanese.html#n2">Advanced (N2–N1)</a></li>
+                        <li><a href="japanese.html#jlpt">JLPT Exam Preparation</a></li>
                     </ul>
                 </div>
 
                 <div class="footer-contact">
                     <h3>Contact</h3>
-                    <p>[Institute Address]</p>
-                    <p>+91 XXXXX XXXXX</p>
-                    <p>info@example.com</p>
+                    <address>[Institute Address]</address>
+                    <p><a href="tel:+910000000000">+91 XXXXX XXXXX</a></p>
+                    <p><a href="mailto:info@example.com">info@example.com</a></p>
+                    <p>Mon – Sat: 9:00 AM – 7:00 PM</p>
                 </div>
 
             </div>
-
         </div>
 
         <div class="footer-bottom">
-
             <div class="container">
 
                 <p>
-                    &copy; 2026 INARI Institute of Japanese Language. All Rights Reserved.
+                    &copy; <span data-year>2026</span> INARI Institute of Japanese Language. All rights reserved.
+                    <span class="jp" lang="ja">稲荷</span>
                 </p>
 
+                <!-- Add real profile URLs, then uncomment:
                 <div class="social-links">
-                    <a href="#" aria-label="Facebook">Facebook</a>
-                    <a href="#" aria-label="Instagram">Instagram</a>
-                    <a href="#" aria-label="YouTube">YouTube</a>
-                    <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                    <a href="https://www.instagram.com/YOUR_HANDLE" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://www.linkedin.com/company/YOUR_COMPANY" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
+                -->
 
             </div>
-
         </div>
 
     </footer>
