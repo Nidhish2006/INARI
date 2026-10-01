@@ -166,17 +166,25 @@
     var status = form.querySelector(".form-status");
     var submitBtn = form.querySelector('button[type="submit"]');
     var courseSelect = form.querySelector("#course");
+    var profileSelect = form.querySelector("#profile");
 
-    // Pre-select a course from the URL, e.g. enroll.html?course=n3
-    var requested = new URLSearchParams(window.location.search).get("course");
-    if (requested && courseSelect && courseSelect.querySelector('option[value="' + CSS.escape(requested) + '"]')) {
-        courseSelect.value = requested;
+    // Pre-select from the URL, e.g. enroll.html?course=n3 or ?profile=college
+    var params = new URLSearchParams(window.location.search);
+
+    function preselect(select, value) {
+        if (value && select && select.querySelector('option[value="' + CSS.escape(value) + '"]')) {
+            select.value = value;
+        }
     }
+
+    preselect(courseSelect, params.get("course"));
+    preselect(profileSelect, params.get("profile"));
 
     var messages = {
         name: "Please enter your full name.",
         email: "Please enter a valid email address.",
         phone: "Please enter a valid phone number (10–15 digits).",
+        profile: "Please tell us which best describes you.",
         course: "Please choose a course."
     };
 
@@ -217,10 +225,12 @@
     function buildMailto(data) {
         var to = form.getAttribute("data-fallback-email");
         var courseLabel = courseSelect.options[courseSelect.selectedIndex].text;
+        var profileLabel = profileSelect.options[profileSelect.selectedIndex].text;
         var body =
             "Name: " + data.get("name") + "\n" +
             "Email: " + data.get("email") + "\n" +
             "Phone: " + data.get("phone") + "\n" +
+            "I am a: " + profileLabel + "\n" +
             "Course: " + courseLabel + "\n\n" +
             (data.get("message") || "");
         return "mailto:" + to +
