@@ -112,20 +112,25 @@ export default {
             }
 
             const recipient = env.FORMSUBMIT_RECIPIENT || "inariijl@gmail.com";
-            const response = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
+            const formUrl = new URL("/enroll", url).href;
+            const endpoint = encodeURIComponent(recipient).replace("%40", "@");
+            const response = await fetch(`https://formsubmit.co/ajax/${endpoint}`, {
                 method: "POST",
                 headers: {
                     Accept: "application/json",
                     "Content-Type": "application/json",
-                    Referer: new URL("/enroll", url).href
+                    Referer: formUrl
                 },
-                body: JSON.stringify({ name, email, phone, profile, course, message, _subject: "New INARI course enquiry", _template: "table" }),
+                body: JSON.stringify({ name, email, phone, profile, course, message, _subject: "New INARI course enquiry", _template: "table", _url: formUrl }),
                 redirect: "error",
                 signal: AbortSignal.timeout(10_000)
             });
             if (response.ok) {
                 const result = await response.json();
                 if (result.success === true || result.success === "true") return reply(request, 200, successMessage);
+                if (/activat/i.test(String(result.message))) {
+                    return reply(request, 503, "Online enquiries are awaiting email activation. Please email or call INARI directly.");
+                }
             }
         } catch {
             return reply(request, 503, deliveryError);
