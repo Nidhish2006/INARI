@@ -166,6 +166,7 @@
     if (!form) return;
 
     var status = form.querySelector(".form-status");
+    var submitButton = form.querySelector('button[type="submit"]');
     var courseSelect = form.querySelector("#course");
     var profileSelect = form.querySelector("#profile");
 
@@ -223,21 +224,36 @@
         status.textContent = text;
     }
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        if (submitButton.disabled) return;
         setStatus("", "");
 
         var allValid = fields.map(validateField).every(Boolean);
         if (!allValid) {
-            event.preventDefault();
             var firstInvalid = form.querySelector('[aria-invalid="true"]');
             if (firstInvalid) firstInvalid.focus();
             setStatus("error", "Please correct the highlighted fields.");
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending…";
+        try {
+            var response = await fetch(form.action, {
+                method: "POST",
+                headers: { Accept: "application/json" },
+                body: new URLSearchParams(new FormData(form))
+            });
+            var result = await response.json();
+            setStatus(response.ok ? "success" : "error", result.message);
+            if (response.ok) form.reset();
+        } catch (error) {
+            setStatus("error", "We couldn't confirm delivery. If this continues, email or call INARI directly.");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Enquiry";
         }
     });
     form.noValidate = true;
-
-    form.addEventListener("formdata", function (event) {
-        event.formData.set("profile", profileSelect.options[profileSelect.selectedIndex].text);
-        event.formData.set("course", courseSelect.options[courseSelect.selectedIndex].text);
-    });
 })();

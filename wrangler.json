@@ -2,8 +2,15 @@
   "name": "inari",
   "compatibility_date": "2026-12-30",
   "workers_dev": true,
+  "main": "worker/enquiries.js",
+  "durable_objects": {
+    "bindings": [{ "name": "ENQUIRY_LIMITS", "class_name": "EnquiryLimits" }]
+  },
+  "migrations": [{ "tag": "enquiry-limits-v1", "new_sqlite_classes": ["EnquiryLimits"] }],
   "assets": {
     "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/enquiry"],
     "not_found_handling": "404-page"
   }
 }
