@@ -61,9 +61,11 @@
     /* ---------- Count-up numbers (stats band) ---------- */
 
     function countUp(el) {
-        var target = parseInt(el.getAttribute("data-count"), 10);
-        var suffix = el.getAttribute("data-suffix") || "";
-        if (isNaN(target) || reduceMotion) return;
+        var match = /^(\d+)([+%]?)$/.exec(el.textContent.trim());
+        if (!match || reduceMotion) return;
+
+        var target = Number(match[1]);
+        var suffix = match[2];
 
         var duration = 1600;
         var start = null;
@@ -164,7 +166,6 @@
     if (!form) return;
 
     var status = form.querySelector(".form-status");
-    var submitBtn = form.querySelector('button[type="submit"]');
     var courseSelect = form.querySelector("#course");
     var profileSelect = form.querySelector("#profile");
 
@@ -222,72 +223,21 @@
         status.textContent = text;
     }
 
-    function buildMailto(data) {
-        var to = form.getAttribute("data-fallback-email");
-        var courseLabel = courseSelect.options[courseSelect.selectedIndex].text;
-        var profileLabel = profileSelect.options[profileSelect.selectedIndex].text;
-        var body =
-            "Name: " + data.get("name") + "\n" +
-            "Email: " + data.get("email") + "\n" +
-            "Phone: " + data.get("phone") + "\n" +
-            "I am a: " + profileLabel + "\n" +
-            "Course: " + courseLabel + "\n\n" +
-            (data.get("message") || "");
-        return "mailto:" + to +
-            "?subject=" + encodeURIComponent("Course enquiry — " + data.get("name")) +
-            "&body=" + encodeURIComponent(body);
-    }
-
     form.addEventListener("submit", function (event) {
-        event.preventDefault();
         setStatus("", "");
 
         var allValid = fields.map(validateField).every(Boolean);
         if (!allValid) {
+            event.preventDefault();
             var firstInvalid = form.querySelector('[aria-invalid="true"]');
             if (firstInvalid) firstInvalid.focus();
             setStatus("error", "Please correct the highlighted fields.");
-            return;
         }
+    });
+    form.noValidate = true;
 
-        var data = new FormData(form);
-
-        // Bots tend to fill every field — silently drop those submissions
-        if (data.get("_gotcha")) {
-            form.reset();
-            setStatus("success", "Thank you! We will get back to you shortly.");
-            return;
-        }
-
-        var endpoint = form.getAttribute("data-endpoint");
-
-        // No form service configured yet: hand off to the visitor's email app
-        if (!endpoint) {
-            window.location.href = buildMailto(data);
-            setStatus("success", "Your email app should open with your enquiry filled in — just press send. You can also call us directly.");
-            return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = "Sending…";
-
-        fetch(endpoint, {
-            method: "POST",
-            body: data,
-            headers: { Accept: "application/json" }
-        })
-            .then(function (response) {
-                if (!response.ok) throw new Error("Request failed");
-                form.reset();
-                fields.forEach(function (f) { showError(f, ""); });
-                setStatus("success", "Thank you! Your enquiry has been sent. Our team will contact you shortly.");
-            })
-            .catch(function () {
-                setStatus("error", "Sorry, something went wrong. Please try again, or call / email us directly.");
-            })
-            .finally(function () {
-                submitBtn.disabled = false;
-                submitBtn.textContent = "Submit Enquiry";
-            });
+    form.addEventListener("formdata", function (event) {
+        event.formData.set("profile", profileSelect.options[profileSelect.selectedIndex].text);
+        event.formData.set("course", courseSelect.options[courseSelect.selectedIndex].text);
     });
 })();
