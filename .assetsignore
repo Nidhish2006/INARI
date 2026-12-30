@@ -1,0 +1,14 @@
+/*
+!/*.html
+!/*.css
+!/*.js
+!/*.jpeg
+!/*.jpg
+!/*.png
+!/*.webp
+!/images/
+/images/*
+!/images/*.jpeg
+!/images/*.jpg
+!/images/*.png
+!/images/*.webp

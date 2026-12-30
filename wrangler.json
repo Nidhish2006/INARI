@@ -1,0 +1,9 @@
+{
+  "name": "inari",
+  "compatibility_date": "2026-12-30",
+  "workers_dev": true,
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "404-page"
+  }
+}
